@@ -1,0 +1,93 @@
+{% load socialaccount %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 페이지</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <!-- ✅ 여기 추가 -->
+    <style>
+    .google-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: white;
+        text-decoration: none;
+        color: #444;
+        font-weight: 500;
+        margin-top: 15px;
+    }
+
+    .google-btn:hover {
+        background: #f7f7f7;
+    }
+
+    .google-icon {
+        width: 20px;
+        height: 20px;
+    }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center; color:#74c0fc; margin-top:60px;">
+        Login
+    </h2>
+
+    <p style="text-align:center; color:#888;">
+        Welcome back to Metro-munity
+    </p>
+     {% if error_message %} <!--에러메시지가 있다면 출력 -->
+    <div style="
+    background:#ffe3e3;
+    color:#c92a2a;
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    margin-bottom:15px;
+    ">
+    {{ error_message }}
+    </div>
+    {% endif %}
+    <div style="
+        max-width:400px;
+        margin:30px auto;
+        background:white;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    ">
+    <form class="user" method="POST">
+        {% csrf_token %}
+        <div>
+            <input type="text" name="username"
+            style="width:100%; padding:10px; border-radius:10px; border:1px solid #ddd;"
+            placeholder="아이디를 입력해주세요">
+        </div>
+        <div style="margin-bottom:15px;"></div>
+        <div>
+            <input type="password" name="password" style="width:100%; padding:10px; border-radius:10px; border:1px solid #ddd;"
+            placeholder="비밀번호를 입력해주세요">
+        </div>
+        <div style="margin-bottom:15px;"></div>
+        <div style="text-align:center;">
+            <button type="submit">Login</button>
+        </div>
+        <!-- 이부분 추가 -->
+        <a href="{% provider_login_url 'google' %}" class="google-btn">
+            <img src="https://developers.google.com/identity/images/g-logo.png"
+                 alt="Google" class="google-icon">
+            Google로 로그인
+        </a>
+    </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!-- DjangoProject\blogProject\blog\templates\form_create.html
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>form create</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/story.css' %}">
+  </head>
+  <body>
+    <h1>Subway Stories Page</h1>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <table>
+        {{ form.as_table }} 폼을 테이블 형식으로 출력
+      </table>
+      <input type="submit" value="작성하기" />
+    </form>
+  </body>
+</html> -->
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<div style="max-width:600px; margin:80px auto;">
+
+  <div style="
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  ">
+
+    <h2 style="color:#74c0fc; text-align:center;">
+      📖 Write Your Story
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <table style="width:100%;">
+        {{ form.as_table }}
+      </table>
+
+      <button type="submit"
+        style="
+          width:100%;
+          padding:10px;
+          border:none;
+          border-radius:20px;
+          background:#74c0fc;
+          color:white;
+          margin-top:15px;
+        ">
+        Submit
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

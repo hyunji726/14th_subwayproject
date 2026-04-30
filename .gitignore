@@ -1,0 +1,23 @@
+.cache/
+.ipython/
+.local/
+.venv/
+.virtualenvs/
+myvenv/
+subway_venv/
+__pycache__/
+*.pyc
+# 리눅스 시스템 파일 제외
+.bash*
+.profile
+.vimrc
+.pythonstartup.py
+.gitconfig
+
+# 압축 파일 제외
+*.zip
+
+# 프로젝트 밖으로 튀어나온 잔해물 제외
+db.sqlite3
+manage.py
+requirements.txt

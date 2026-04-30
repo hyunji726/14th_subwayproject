@@ -1,0 +1,124 @@
+.site-heading-lower {
+  color: #74c0fc;   /* 파스텔 블루 */
+  font-weight: 700;
+}
+.train-container {
+  position: relative;
+  width: 80%;
+  height: 25px;
+  overflow: visible;
+  /* margin-top: 30px; */
+}
+
+.train {
+  position: absolute;
+  top: 20%;
+  transform: translateY(-50%);
+  height: 110px;
+  animation: moveTrain 12s linear infinite;
+  /* , float 1s ease-in-out infinite alternate; */
+}
+
+@keyframes moveTrain {
+  0% { left: -300px; }
+  100% { left: 100%; }
+}
+.main-banner {
+  display: block;
+  width: 80%;
+  margin: 50px auto;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+.main-banner:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+/* 🔹 전체 카드 */
+.story-card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 700px;
+  margin: 20px auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+/* 🔹 hover 효과 */
+.story-card:hover {
+  transform: translateY(-5px);
+}
+
+/* 🔹 제목 */
+.story-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #74c0fc;
+  margin-bottom: 5px;
+}
+
+/* 🔹 작성자 */
+.story-author {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+/* 🔹 내용 */
+.story-content {
+  color: #444;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* 🔹 날짜 */
+.story-date {
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* 🔹 댓글 카드 */
+.comment-card {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+.comment-card:hover {
+  transform: translateY(-2px);
+}
+
+/* 🔹 댓글 작성자 */
+.comment-author {
+  font-size: 13px;
+  color: #74c0fc;
+  font-weight: 600;
+}
+
+/* 🔹 버튼 */
+button {
+  background: #74c0fc;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  margin-left: 5px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #5aa9e6;
+  transform: scale(1.05);
+}
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-bottom: 15px;
+}
